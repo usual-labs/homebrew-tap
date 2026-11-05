@@ -10,20 +10,9 @@ Homebrew 7 loads casks from third-party taps only once they're trusted. Installi
 name (`usual-labs/tap/usual-bot`) trusts that one cask, which is why the README uses it; a short
 `usual-bot` after a plain `brew tap` stops with an "untrusted tap" error.
 
-## Bumping the cask after a release
+## Retired
 
-1. Set `version`, and `sha256` from the release's `UsualBot-<version>.dmg.sha256` asset.
-2. Check it from a local clone tapped with `brew tap usual-labs/tap <path to this clone>`:
-   - `brew style usual-labs/tap`
-   - `brew install --cask --appdir=<scratch folder> usual-labs/tap/usual-bot` (this also trusts
-     the cask), then `spctl --assess -vv` on the installed app ("Notarized Developer ID") and
-     `brew uninstall --cask usual-bot`. A scratch `--appdir` leaves `/Applications` alone. Never
-     test `--zap`: it deletes the app's real data.
-   - `brew audit --cask --strict --online usual-labs/tap/usual-bot`. It needs Command Line Tools
-     as new as Xcode; with older ones it stops before auditing, and the same audit runs through
-     `brew ruby` with `Cask::Auditor.audit(cask, audit_download: true, audit_online: true,
-     audit_strict: true, audit_signing: true, any_named_args: true)` after
-     `Utils::GemSetup.install_bundler_gems!(groups: ["audit", "ast"])`. Running it may tap
-     `homebrew/core` (1.5 GB); `brew untap homebrew/core` afterwards.
-   - `brew livecheck usual-labs/tap/usual-bot` should report the new version as current.
-3. Commit as `usual-bot <version>`.
+Usual Bot ships only through TestFlight since 0.3.0, so `usual-bot` is deprecated and isn't bumped.
+Homebrew warns on install and upgrade, pointing to the app's README. Once it's been deprecated for a
+while, `disable!` (same `because:`) stops new installs; removing the cask would leave existing
+installs with no message at all.

@@ -7,6 +7,8 @@ cask "usual-bot" do
   desc "Messenger for Hermes Agent bots"
   homepage "https://github.com/usual-labs/usual-bot"
 
+  deprecate! date: "2026-11-05", because: "moved to TestFlight: https://github.com/usual-labs/usual-bot#install"
+
   livecheck do
     url :url
     strategy :github_latest
