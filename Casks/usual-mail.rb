@@ -1,6 +1,6 @@
 cask "usual-mail" do
-  version "0.4.0"
-  sha256 "3f84ab4a9f002d4649f356610565a339478c61e5e39c761fc0570651607491fd"
+  version "0.5.0"
+  sha256 "5c91bf981f21b556f393b96fc0a0a208f15baa0ed2021dd23d6ec8c7b29472f5"
 
   url "https://github.com/usual-labs/usual-mail/releases/download/v#{version}/UsualMail-#{version}.zip"
   name "Usual Mail"
