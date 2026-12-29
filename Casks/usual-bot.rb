@@ -1,25 +1,30 @@
 cask "usual-bot" do
-  version "0.3.0"
-  sha256 "1aa9de30c9160ddf16c1c5727115ed12511a1e0ed6d06de3d01517cfe4a71890"
+  version :latest
+  sha256 :no_check
 
-  url "https://github.com/usual-labs/usual-bot/releases/download/v#{version}/UsualBot-#{version}.dmg"
+  url "https://github.com/usual-labs/usual-bot/releases/latest/download/Usual-Bot.dmg"
   name "Usual Bot"
   desc "Messenger for Hermes Agent bots"
-  homepage "https://github.com/usual-labs/usual-bot"
+  homepage "https://usual.dev/bot"
 
-  deprecate! date: "2026-11-05", because: "moved to TestFlight: https://github.com/usual-labs/usual-bot#install"
+  depends_on arch: :arm64
+  depends_on macos: :tahoe
 
-  livecheck do
-    url :url
-    strategy :github_latest
-  end
+  app "Usual Bot.app"
 
-  depends_on macos: :sequoia
-
-  app "UsualBot.app"
+  uninstall quit: "labs.usual.UsualBot.desktop"
 
   zap trash: [
-    "~/Library/Application Scripts/labs.usual.UsualBot",
-    "~/Library/Containers/labs.usual.UsualBot",
+    "~/Library/Application Scripts/G6WL4CPNV3.usualbotdesktop",
+    "~/Library/Application Scripts/labs.usual.UsualBot.desktop.share",
+    "~/Library/Application Scripts/labs.usual.UsualBot.desktop.widget",
+    "~/Library/Application Support/Usual Bot",
+    "~/Library/Caches/labs.usual.UsualBot.desktop",
+    "~/Library/Caches/labs.usual.UsualBot.desktop.ShipIt",
+    "~/Library/Containers/labs.usual.UsualBot.desktop.share",
+    "~/Library/Containers/labs.usual.UsualBot.desktop.widget",
+    "~/Library/Group Containers/G6WL4CPNV3.usualbotdesktop",
+    "~/Library/HTTPStorages/labs.usual.UsualBot.desktop",
+    "~/Library/Preferences/labs.usual.UsualBot.desktop.plist",
   ]
 end
